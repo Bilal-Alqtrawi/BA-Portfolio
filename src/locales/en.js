@@ -326,6 +326,13 @@ const en = {
       longDescription:
         "Designing and refactoring interactive UI components and dynamic 3D map displays for NexVio, featuring adaptive layouts and complete light/dark visual theme support.",
     },
+    climate: {
+      title: "Climate & Cities 2026 — Report Microsite",
+      shortDescription:
+        "A bilingual (English / Arabic) report microsite with accessible charts, static search and a no-code CMS for editors.",
+      longDescription:
+        "A public report microsite in English and Arabic, built the way UN agencies and NGOs need: headline findings first, readable chapters, and charts you can enlarge, download and read as data tables. The Arabic version is fully right-to-left from the same components. Editors update text, figures and PDFs from a Decap CMS dashboard without touching code. Built with Astro as a fast static site: 0 accessibility violations (axe), no external JavaScript, and static search in both languages (Pagefind). Temperature data is real, from NASA GISTEMP.",
+    },
     demo: "Live Site",
     code: "Source",
     details: "View details",

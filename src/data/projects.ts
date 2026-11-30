@@ -46,6 +46,28 @@ export const PROJECTS: Project[] = [
     inDevelopment: true,
   },
   {
+    id: "climate",
+    titleKey: "projects.climate.title",
+    shortDescriptionKey: "projects.climate.shortDescription",
+    longDescriptionKey: "projects.climate.longDescription",
+    tech: [
+      "Astro",
+      "TypeScript",
+      "Decap CMS",
+      "Pagefind",
+      "MDX",
+      "Arabic RTL / i18n",
+      "WCAG 2.1 AA",
+    ],
+    image: publicImage("climate-en.webp"),
+    imageByLocale: {
+      en: publicImage("climate-en.webp"),
+      ar: publicImage("climate-ar.webp"),
+    },
+    demoUrl: "https://climate-cities-demo.vercel.app/en/",
+    repoUrl: "https://github.com/Bilal-Alqtrawi/climate-cities-demo",
+  },
+  {
     id: "alalia",
     titleKey: "projects.alalia.title",
     shortDescriptionKey: "projects.alalia.shortDescription",
