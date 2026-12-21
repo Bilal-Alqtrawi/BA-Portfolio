@@ -1,16 +1,31 @@
 {
   "files": {
-    "main.css": "/BA-Portfolio/static/css/main.15a644f9.css",
-    "main.js": "/BA-Portfolio/static/js/main.317a88e8.js",
+    "main.css": "/BA-Portfolio/static/css/main.ba2e53e2.css",
+    "main.js": "/BA-Portfolio/static/js/main.235e3d56.js",
     "static/js/453.1407b060.chunk.js": "/BA-Portfolio/static/js/453.1407b060.chunk.js",
-    "static/media/profile-portrait.webp": "/BA-Portfolio/static/media/profile-portrait.a659da7521bfbc6c3403.webp",
+    "static/media/bilal.jpeg": "/BA-Portfolio/static/media/bilal.e40200c2b361205de525.jpeg",
+    "static/media/cairo-latin-wght-normal.woff2": "/BA-Portfolio/static/media/cairo-latin-wght-normal.a64218f3a6d00414c343.woff2",
+    "static/media/cairo-arabic-wght-normal.woff2": "/BA-Portfolio/static/media/cairo-arabic-wght-normal.c3107482771e82ce6067.woff2",
+    "static/media/manrope-latin-wght-normal.woff2": "/BA-Portfolio/static/media/manrope-latin-wght-normal.9e8f72c9682ac1fefe0a.woff2",
+    "static/media/anton-latin-400-normal.woff2": "/BA-Portfolio/static/media/anton-latin-400-normal.3d62441680a12bbe4cde.woff2",
+    "static/media/cairo-latin-ext-wght-normal.woff2": "/BA-Portfolio/static/media/cairo-latin-ext-wght-normal.d964b4ced947788bb7a4.woff2",
+    "static/media/anton-latin-400-normal.woff": "/BA-Portfolio/static/media/anton-latin-400-normal.985e9e5ffc0621b1c530.woff",
+    "static/media/manrope-latin-ext-wght-normal.woff2": "/BA-Portfolio/static/media/manrope-latin-ext-wght-normal.a5db9cce49e1d6684fed.woff2",
+    "static/media/manrope-cyrillic-wght-normal.woff2": "/BA-Portfolio/static/media/manrope-cyrillic-wght-normal.fff9cd4f453e00c8b7a0.woff2",
+    "static/media/manrope-greek-wght-normal.woff2": "/BA-Portfolio/static/media/manrope-greek-wght-normal.8000b88d01d01c5d0993.woff2",
+    "static/media/manrope-vietnamese-wght-normal.woff2": "/BA-Portfolio/static/media/manrope-vietnamese-wght-normal.9c654143cda6ea74f326.woff2",
+    "static/media/embers.svg": "/BA-Portfolio/static/media/embers.b34ff66d3904d8568ef6.svg",
+    "static/media/manrope-cyrillic-ext-wght-normal.woff2": "/BA-Portfolio/static/media/manrope-cyrillic-ext-wght-normal.591f40056ef048df521a.woff2",
     "index.html": "/BA-Portfolio/index.html",
-    "main.15a644f9.css.map": "/BA-Portfolio/static/css/main.15a644f9.css.map",
-    "main.317a88e8.js.map": "/BA-Portfolio/static/js/main.317a88e8.js.map",
+    "static/media/haze.svg": "/BA-Portfolio/static/media/haze.db3b0633d115f7b7f9ef.svg",
+    "static/media/grain.svg": "/BA-Portfolio/static/media/grain.99cb1ff04b6d4fc33d4b.svg",
+    "static/media/pointer.svg": "/BA-Portfolio/static/media/pointer.b8e4bd8a06bc3b318bcc.svg",
+    "main.ba2e53e2.css.map": "/BA-Portfolio/static/css/main.ba2e53e2.css.map",
+    "main.235e3d56.js.map": "/BA-Portfolio/static/js/main.235e3d56.js.map",
     "453.1407b060.chunk.js.map": "/BA-Portfolio/static/js/453.1407b060.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.15a644f9.css",
-    "static/js/main.317a88e8.js"
+    "static/css/main.ba2e53e2.css",
+    "static/js/main.235e3d56.js"
   ]
 }
