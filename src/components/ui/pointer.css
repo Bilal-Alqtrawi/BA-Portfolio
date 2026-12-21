@@ -1,0 +1,71 @@
+.pointer-halo { display: none; }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  body, body :is(a[href], button:enabled, [role="button"]),
+  body .project-rail.dragging, body .project-rail.dragging button {
+    cursor: url("../../images/pointer.svg") 8 8, auto;
+  }
+  body :is(input, textarea, [contenteditable]) { cursor: text; }
+  body :is(select, iframe, dialog) { cursor: auto; }
+  body dialog :is(a[href], button:enabled) { cursor: pointer; }
+
+  .pointer-halo[data-mode] {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10000;
+    pointer-events: none;
+    transition: transform .13s cubic-bezier(.16,.75,.3,1);
+  }
+  .pointer-halo span {
+    display: flex;
+    direction: ltr;
+    position: absolute;
+    left: 0;
+    align-items: center;
+    justify-content: space-between;
+    width: 34px;
+    height: 34px;
+    translate: -50% -50%;
+    border: 1px solid #ff2635cf;
+    border-radius: 99px;
+    box-shadow: 0 0 0 1px #13060626;
+    transition: width .24s, height .24s, background-color .24s, border-color .24s, scale .16s;
+  }
+  .pointer-halo span::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    border: 2px solid transparent;
+    border-top-color: #fff;
+    transform: rotate(45deg);
+    transition: transform .4s, opacity .2s;
+  }
+  .pointer-halo[data-mode="link"] span {
+    width: 48px;
+    height: 48px;
+    background: #ff263521;
+    border-color: #ff2635;
+  }
+  .pointer-halo[data-mode="link"] span::before { transform: rotate(225deg); }
+  .pointer-halo[data-mode="drag"] span {
+    width: 68px;
+    height: 38px;
+    padding-inline: 12px;
+    background: #09090bd9;
+    border-color: #ff5661;
+  }
+  .pointer-halo[data-mode="drag"] span::before { opacity: 0; }
+  .pointer-halo[data-mode="drag"] i {
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid white;
+    border-left: 2px solid white;
+    transform: rotate(-45deg);
+  }
+  .pointer-halo[data-mode="drag"] i + i { transform: rotate(135deg); }
+  .pointer-halo.pressed span { scale: .72; }
+  .pointer-halo[data-mode="drag"].pressed span { scale: .9; background: #d80917; }
+}

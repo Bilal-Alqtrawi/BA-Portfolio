@@ -1,4 +1,3 @@
-import { BriefcaseIcon } from "@heroicons/react/24/outline";
 import { useI18n } from "../context/I18nContext";
 import en from "../locales/en";
 import ar from "../locales/ar";
@@ -44,12 +43,12 @@ function Phases({ title, phases }) {
 
 function Job({ job, exp, isLast }) {
   return (
-    <li className="relative ps-8 sm:ps-10">
+    <>
       {/* timeline rail + dot */}
       {!isLast ? (
         <span
           aria-hidden
-          className="absolute bottom-[-2rem] start-[7px] top-6 w-px bg-ink-200 dark:bg-zinc-800"
+          className="timeline-segment absolute bottom-[-2rem] start-[7px] top-6 w-px bg-ink-200 dark:bg-zinc-800"
         />
       ) : null}
       <span
@@ -61,7 +60,7 @@ function Job({ job, exp, isLast }) {
         }`}
       />
 
-      <article className="rounded-2xl border border-ink-200/80 bg-white p-6 transition-shadow hover:shadow-card sm:p-7 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:shadow-card-dark">
+      <article className="career-card rounded-2xl border border-ink-200/80 bg-white p-6 transition-shadow hover:shadow-card sm:p-7 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:shadow-card-dark">
         <header className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
           <div className="min-w-0">
             <h3 className="font-display text-lg font-bold leading-snug text-ink-950 sm:text-xl dark:text-white">
@@ -105,7 +104,7 @@ function Job({ job, exp, isLast }) {
           ))}
         </ul>
       </article>
-    </li>
+    </>
   );
 }
 
@@ -118,7 +117,6 @@ export default function Experience() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
-            icon={BriefcaseIcon}
             eyebrow={exp.eyebrow}
             title={exp.title}
             subtitle={exp.subtitle}
@@ -128,7 +126,7 @@ export default function Experience() {
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <ol className="space-y-8 lg:col-span-8">
             {exp.jobs.map((job, i) => (
-              <Reveal key={job.id} delay={i * 0.06}>
+              <Reveal as="li" className="relative ps-8 sm:ps-10" key={job.id}>
                 <Job job={job} exp={exp} isLast={i === exp.jobs.length - 1} />
               </Reveal>
             ))}

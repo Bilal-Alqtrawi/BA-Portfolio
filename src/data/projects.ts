@@ -17,6 +17,9 @@ export type Project = {
   inDevelopment?: boolean;
 };
 
+export const imageFor = (project: Project, locale: "en" | "ar") =>
+  project.imageByLocale?.[locale] || project.image;
+
 const publicImage = (file: string) =>
   `${process.env.PUBLIC_URL || ""}/${file}`.replace(/\/+/g, "/");
 

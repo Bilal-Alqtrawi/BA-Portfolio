@@ -1,4 +1,4 @@
-import { LanguageIcon } from "@heroicons/react/24/outline";
+import { GlobeAltIcon } from "@heroicons/react/24/outline";
 import { useI18n } from "../context/I18nContext";
 
 /**
@@ -17,9 +17,9 @@ export default function LanguageToggle() {
       lang={next}
       title={t("common.language")}
       aria-label={`${t("common.language")}: ${nextLabel}`}
-      className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-ink-200 bg-white/80 px-3 text-sm font-semibold text-ink-800 transition hover:border-ink-950 dark:border-zinc-700 dark:bg-zinc-900/80 dark:text-zinc-200 dark:hover:border-zinc-300"
+      className="inline-flex items-center gap-1.5"
     >
-      <LanguageIcon aria-hidden className="h-4 w-4" />
+      <GlobeAltIcon aria-hidden className="size-5" />
       {nextLabel}
     </button>
   );

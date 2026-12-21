@@ -7,10 +7,10 @@ export const toggleDarkMode = () => ({
 function readStoredDark() {
   try {
     const raw = localStorage.getItem("isDarkMode");
-    if (raw === null) return false;
+    if (raw === null) return true;
     return JSON.parse(raw) === true;
   } catch {
-    return false;
+    return true;
   }
 }
 

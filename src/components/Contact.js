@@ -1,4 +1,3 @@
-import { ChatBubbleLeftRightIcon } from "@heroicons/react/24/outline";
 import { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
@@ -54,7 +53,6 @@ export default function Contact() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
-              icon={ChatBubbleLeftRightIcon}
               eyebrow={t("contact.kicker")}
               title={t("contact.heading")}
               subtitle={t("contact.subtitle")}
@@ -106,7 +104,6 @@ export default function Contact() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
-            icon={ChatBubbleLeftRightIcon}
             eyebrow={t("contact.kicker")}
             title={t("contact.heading")}
             subtitle={t("contact.subtitle")}

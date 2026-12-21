@@ -1,4 +1,4 @@
-import { ArrowDownTrayIcon, UserIcon } from "@heroicons/react/24/outline";
+import { ArrowDownTrayIcon } from "@heroicons/react/24/outline";
 import { useI18n } from "../context/I18nContext";
 import en from "../locales/en";
 import ar from "../locales/ar";
@@ -16,7 +16,6 @@ export default function About() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
-            icon={UserIcon}
             eyebrow={t("about.kicker")}
             title={t("about.title")}
             subtitle={t("about.headline")}
@@ -35,7 +34,7 @@ export default function About() {
               href={t("about.resumeHref")}
               target="_blank"
               rel="noopener noreferrer"
-              className="!mt-9 inline-flex items-center gap-2.5 rounded-full bg-ink-950 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-600 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-brand-400"
+              className="!mt-9 inline-flex items-center gap-2.5 rounded-md bg-ink-950 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-600 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-brand-400"
             >
               <ArrowDownTrayIcon className="h-4 w-4" />
               {t("about.resumeCta")}
@@ -43,7 +42,7 @@ export default function About() {
           </Reveal>
 
           <Reveal delay={0.08} className="lg:col-span-5">
-            <div className="rounded-2xl border border-ink-200/80 bg-ink-50 p-6 sm:p-7 dark:border-zinc-800 dark:bg-zinc-950/60">
+            <div className="about-facts rounded-2xl border border-ink-200/80 bg-ink-50 p-6 sm:p-7 dark:border-zinc-800 dark:bg-zinc-950/60">
               <p className="text-sm font-semibold text-ink-500 dark:text-zinc-400">
                 {t("about.factsTitle")}
               </p>

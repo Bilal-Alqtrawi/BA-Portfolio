@@ -19,10 +19,12 @@ export default function Social({ variant = "default" }) {
   const isDarkMode = useSelector((state) => state.theme.isDarkMode);
   const isFooter = variant === "footer";
 
+  const isHero = variant === "hero";
+
   return (
     <ul
       className={`flex flex-wrap gap-6 ${
-        isFooter
+        isHero ? "hero-links" : isFooter
           ? "text-zinc-300"
           : isDarkMode
             ? "text-zinc-200"
@@ -40,17 +42,19 @@ export default function Social({ variant = "default" }) {
           <FontAwesomeIcon className="fa-2x" icon={faWhatsapp} />
         </a>
       </li>
-      <li>
-        <a
-          href="https://www.facebook.com/bilal.qatrawi"
-          target="_blank"
-          rel="noreferrer"
-          className="transition hover:text-[#1877f2]"
-          aria-label="Facebook"
-        >
-          <FontAwesomeIcon className="fa-2x" icon={faFacebook} />
-        </a>
-      </li>
+      {!isHero && (
+        <li>
+          <a
+            href="https://www.facebook.com/bilal.qatrawi"
+            target="_blank"
+            rel="noreferrer"
+            className="transition hover:text-[#1877f2]"
+            aria-label="Facebook"
+          >
+            <FontAwesomeIcon className="fa-2x" icon={faFacebook} />
+          </a>
+        </li>
+      )}
       <li>
         <a
           href="https://github.com/Bilal-Alqtrawi/"
@@ -62,17 +66,19 @@ export default function Social({ variant = "default" }) {
           <FontAwesomeIcon className="fa-2x" icon={faGithub} />
         </a>
       </li>
-      <li>
-        <a
-          href="https://www.instagram.com/bilal.qatrawi/"
-          target="_blank"
-          rel="noreferrer"
-          className="transition hover:text-[#fd1d1d]"
-          aria-label="Instagram"
-        >
-          <FontAwesomeIcon className="fa-2x" icon={faInstagram} />
-        </a>
-      </li>
+      {!isHero && (
+        <li>
+          <a
+            href="https://www.instagram.com/bilal.qatrawi/"
+            target="_blank"
+            rel="noreferrer"
+            className="transition hover:text-[#fd1d1d]"
+            aria-label="Instagram"
+          >
+            <FontAwesomeIcon className="fa-2x" icon={faInstagram} />
+          </a>
+        </li>
+      )}
       <li>
         <a
           href="https://www.linkedin.com/in/bilalalqatrawi"
@@ -84,17 +90,19 @@ export default function Social({ variant = "default" }) {
           <FontAwesomeIcon className="fa-2x" icon={faLinkedinIn} />
         </a>
       </li>
-      <li>
-        <a
-          href="https://t.me/bilalAlqatrawi"
-          target="_blank"
-          rel="noreferrer"
-          className="transition hover:text-[#24A1DE]"
-          aria-label="LinkedIn"
-        >
-          <FontAwesomeIcon className="fa-2x" icon={faTelegram} />
-        </a>
-      </li>
+      {!isHero && (
+        <li>
+          <a
+            href="https://t.me/bilalAlqatrawi"
+            target="_blank"
+            rel="noreferrer"
+            className="transition hover:text-[#24A1DE]"
+            aria-label="Telegram"
+          >
+            <FontAwesomeIcon className="fa-2x" icon={faTelegram} />
+          </a>
+        </li>
+      )}
     </ul>
   );
 }

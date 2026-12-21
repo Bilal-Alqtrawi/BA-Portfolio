@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import {
-  RectangleStackIcon,
   ArrowUpRightIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
@@ -9,170 +7,91 @@ import {
   KeyIcon,
 } from "@heroicons/react/24/outline";
 import { useI18n } from "../context/I18nContext";
-import { PROJECTS } from "../data/projects";
+import useRailDrag from "../hooks/useRailDrag";
+import { imageFor, PROJECTS } from "../data/projects";
 import Dialog from "./ui/Dialog";
 import Reveal from "./ui/Reveal";
-import SectionHeading from "./ui/SectionHeading";
 
-const PER_PAGE = 4;
+function ProjectRail({ onOpen }) {
+  const { t, locale, isRTL } = useI18n();
+  const rail = useRef(null);
+  const drag = useRailDrag();
+  const [edges, setEdges] = useState({ start: true, end: false });
 
-const imageFor = (project, locale) => project.imageByLocale?.[locale] || project.image;
-const TAGS_ON_CARD = 3;
+  useEffect(() => {
+    const list = rail.current;
+    let previous;
+    const update = () => {
+      const offset = Math.abs(list.scrollLeft);
+      const start = offset < 1;
+      const end = offset + list.clientWidth >= list.scrollWidth - 1;
+      if (previous?.start === start && previous.end === end) return;
+      previous = { start, end };
+      setEdges(previous);
+    };
+    update();
+    list.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      list.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [locale]);
 
-function LiveBadge({ label, inDevelopment = false }) {
+  const slide = (direction) => {
+    const list = rail.current;
+    if (list.children.length < 2) return;
+    const step = Math.abs(list.children[1].offsetLeft - list.children[0].offsetLeft);
+    list.scrollBy({ left: direction * step * (isRTL ? -1 : 1) });
+  };
+
+  const moveFocus = (event, index) => {
+    const step = isRTL ? -1 : 1;
+    const destinations = {
+      ArrowRight: index + step,
+      ArrowLeft: index - step,
+      Home: 0,
+      End: PROJECTS.length - 1,
+    };
+    const next = destinations[event.key];
+    if (typeof next !== "number") return;
+    event.preventDefault();
+    const card = rail.current.children[next];
+    if (!card) return;
+    card.querySelector("button").focus({ preventScroll: true });
+    card.scrollIntoView({ inline: "nearest", block: "nearest" });
+  };
+
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-xs font-semibold text-ink-900 shadow-sm dark:bg-zinc-900/95 dark:text-zinc-100">
-      <span
-        aria-hidden
-        className={`h-1.5 w-1.5 rounded-full ${inDevelopment ? "bg-amber-500" : "bg-emerald-500"}`}
-      />
-      {label}
-    </span>
-  );
-}
-
-function ProjectCard({ project, wide, onOpen }) {
-  const { t, locale } = useI18n();
-  const title = t(project.titleKey);
-  const extra = project.tech.length - TAGS_ON_CARD;
-
-  return (
-    <article
-      className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border border-ink-200/80 bg-white transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-ink-300 hover:shadow-card dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700 dark:hover:shadow-card-dark ${
-        wide ? "md:grid md:grid-cols-2" : ""
-      }`}
-    >
-      <div
-        className={`relative overflow-hidden bg-ink-100 dark:bg-zinc-800 ${
-          wide ? "aspect-[16/10] md:aspect-auto md:h-full md:min-h-[280px]" : "aspect-[16/10]"
-        }`}
-      >
-        <img
-          src={imageFor(project, locale)}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          draggable={false}
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-        />
-        {project.demoUrl || project.inDevelopment ? (
-          <span className="absolute start-3 top-3">
-            <LiveBadge
-              inDevelopment={project.inDevelopment}
-              label={t(project.inDevelopment ? "projects.inDevelopment" : "projects.live")}
-            />
-          </span>
-        ) : null}
-      </div>
-
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <h3 className="font-display text-lg font-bold leading-snug text-ink-950 dark:text-white">
-          {/* stretched button: the whole card opens the details */}
-          <button
-            type="button"
-            onClick={() => onOpen(project)}
-            className="text-start after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-brand-500"
-          >
-            {title}
+    <div className="showcase">
+      <div className="rail-header">
+        <h2>{t("projects.title")}</h2>
+        <div className="rail-controls">
+          <div className="rail-meter" aria-hidden="true" />
+          <button type="button" disabled={edges.start} onClick={() => slide(-1)} aria-label={t("projects.prev")}>
+            <ChevronLeftIcon className="size-5 rtl:-scale-x-100" aria-hidden />
           </button>
-        </h3>
-
-        <p className="mt-2 line-clamp-2 text-[0.95rem] leading-relaxed text-ink-600 dark:text-zinc-400">
-          {t(project.shortDescriptionKey)}
-        </p>
-
-        <p className="mt-4 text-sm text-ink-500 dark:text-zinc-500">
-          <bdi>{project.tech.slice(0, TAGS_ON_CARD).join(" · ")}</bdi>
-          {extra > 0 ? <span className="text-ink-400 dark:text-zinc-600"> · +{extra}</span> : null}
-        </p>
-
-        <div className="mt-auto pt-5">
-          <div className="flex items-center justify-between gap-3 border-t border-ink-100 pt-4 dark:border-zinc-800">
-            <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-900 transition-colors group-hover:text-brand-600 dark:text-zinc-100 dark:group-hover:text-brand-400">
-              {t("projects.more")}
-              <span
-                aria-hidden
-                className="transition-transform duration-200 group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
-              >
-                →
-              </span>
-            </span>
-
-            {project.demoUrl ? (
-              <a
-                href={project.demoUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="relative z-10 inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-sm font-semibold text-ink-600 transition-colors hover:bg-ink-100 hover:text-ink-950 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white"
-              >
-                {t("projects.visit")}
-                <ArrowUpRightIcon aria-hidden className="h-3.5 w-3.5 rtl:-scale-x-100" />
-              </a>
-            ) : null}
-          </div>
+          <button type="button" disabled={edges.end} onClick={() => slide(1)} aria-label={t("projects.next")}>
+            <ChevronRightIcon className="size-5 rtl:-scale-x-100" aria-hidden />
+          </button>
         </div>
       </div>
-    </article>
-  );
-}
-
-function Pagination({ page, pages, total, onChange }) {
-  const { t } = useI18n();
-  const from = (page - 1) * PER_PAGE + 1;
-  const to = Math.min(page * PER_PAGE, total);
-  const btn =
-    "inline-flex h-10 items-center justify-center gap-1 rounded-lg border text-sm font-semibold transition-colors disabled:pointer-events-none disabled:opacity-40";
-  const idle =
-    "border-ink-200 bg-white text-ink-800 hover:border-ink-950 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-300";
-
-  return (
-    <nav
-      aria-label={t("projects.pagination")}
-      className="mt-10 flex flex-col-reverse items-center justify-between gap-4 sm:flex-row"
-    >
-      <p className="text-sm text-ink-500 dark:text-zinc-400" aria-live="polite">
-        {t("projects.showing", { from, to, total })}
-      </p>
-
-      <div className="flex items-center gap-2">
-        <button
-          type="button"
-          onClick={() => onChange(page - 1)}
-          disabled={page === 1}
-          className={`${btn} ${idle} px-3`}
-        >
-          <ChevronLeftIcon aria-hidden className="h-4 w-4 rtl:-scale-x-100" />
-          <span className="hidden sm:inline">{t("projects.prev")}</span>
-        </button>
-
-        {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
-          <button
-            key={n}
-            type="button"
-            onClick={() => onChange(n)}
-            aria-current={n === page ? "page" : undefined}
-            aria-label={t("projects.page", { n })}
-            className={`${btn} w-10 tabular-nums ${
-              n === page
-                ? "border-ink-950 bg-ink-950 text-white dark:border-white dark:bg-white dark:text-ink-950"
-                : idle
-            }`}
-          >
-            {n}
-          </button>
+      <ul ref={rail} className="project-rail" {...drag}>
+        {PROJECTS.map((project, i) => (
+          <Reveal as="li" key={project.id} delay={i < 4 ? i * 0.065 : 0}>
+            <button className="project-poster" type="button" onKeyDown={(event) => moveFocus(event, i)}
+              onClick={() => onOpen(project)} aria-haspopup="dialog">
+              <img src={imageFor(project, locale)} alt="" draggable={false} loading="lazy" decoding="async" width="1600" height="1000" />
+              <span>{t(project.titleKey)}</span>
+              <bdi dir="ltr" className="poster-tech" aria-hidden="true">
+                {project.tech.slice(0, 3).join("  ·  ")}
+              </bdi>
+              <ArrowUpRightIcon className="size-5 rtl:-scale-x-100" aria-hidden />
+            </button>
+          </Reveal>
         ))}
-
-        <button
-          type="button"
-          onClick={() => onChange(page + 1)}
-          disabled={page === pages}
-          className={`${btn} ${idle} px-3`}
-        >
-          <span className="hidden sm:inline">{t("projects.next")}</span>
-          <ChevronRightIcon aria-hidden className="h-4 w-4 rtl:-scale-x-100" />
-        </button>
-      </div>
-    </nav>
+      </ul>
+    </div>
   );
 }
 
@@ -182,74 +101,15 @@ const linkBtn =
 export default function Projects() {
   const { t, locale } = useI18n();
   const [selected, setSelected] = useState(null);
-  const [page, setPage] = useState(1);
-  const sectionRef = useRef(null);
-  const firstRender = useRef(true);
-
-  const pages = Math.ceil(PROJECTS.length / PER_PAGE);
-  const visible = PROJECTS.slice((page - 1) * PER_PAGE, page * PER_PAGE);
-  const oddCount = visible.length % 2 === 1;
-
-  // Keep the grid in view when switching pages (skip the first render).
-  useEffect(() => {
-    if (firstRender.current) {
-      firstRender.current = false;
-      return;
-    }
-    const el = sectionRef.current;
-    if (el && el.getBoundingClientRect().top < 0) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  }, [page]);
-
-  const goTo = (n) => setPage(Math.min(Math.max(n, 1), pages));
 
   return (
-    <section
-      id="projects"
-      ref={sectionRef}
-      className="scroll-mt-16 bg-white py-20 md:py-28 dark:bg-zinc-900/40"
-    >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <Reveal>
-          <SectionHeading
-            icon={RectangleStackIcon}
-            eyebrow={t("projects.kicker")}
-            title={t("projects.title")}
-            subtitle={t("projects.subtitle")}
-          />
-        </Reveal>
-
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.ul
-            key={page}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
-            className="grid gap-6 md:grid-cols-2"
-          >
-            {visible.map((project, i) => {
-              // odd count on a page: the last card becomes a full-width wide card
-              const wide = oddCount && i === visible.length - 1;
-              return (
-                <li key={project.id} className={wide ? "md:col-span-2" : ""}>
-                  <ProjectCard project={project} wide={wide} onOpen={setSelected} />
-                </li>
-              );
-            })}
-          </motion.ul>
-        </AnimatePresence>
-
-        {pages > 1 ? (
-          <Pagination page={page} pages={pages} total={PROJECTS.length} onChange={goTo} />
-        ) : null}
-      </div>
+    <section id="projects" className="scroll-mt-20">
+      <ProjectRail onOpen={setSelected} />
 
       <Dialog isOpen={Boolean(selected)} onClose={() => setSelected(null)}>
         {selected && (
           <div>
-            <div className="relative aspect-[16/9] overflow-hidden bg-ink-100 dark:bg-zinc-800">
+            <div className="relative aspect-[16/10] overflow-hidden bg-ink-100 dark:bg-zinc-800">
               <img
                 src={imageFor(selected, locale)}
                 alt={t(selected.titleKey)}
@@ -274,6 +134,11 @@ export default function Projects() {
                 {t(selected.titleKey)}
               </h2>
 
+              {selected.inDevelopment && (
+                <p className="mt-2 text-sm font-bold text-brand-700 dark:text-brand-400">
+                  {t("projects.inDevelopment")}
+                </p>
+              )}
               <p className="mt-4 text-base leading-relaxed text-ink-700 dark:text-zinc-300">
                 {t(selected.longDescriptionKey)}
               </p>

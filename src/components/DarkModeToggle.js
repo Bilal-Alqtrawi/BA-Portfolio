@@ -69,7 +69,7 @@ export default function DarkModeToggle() {
       aria-pressed={isDarkMode}
       aria-label={isDarkMode ? t("common.toLight") : t("common.toDark")}
       title={isDarkMode ? t("common.toLight") : t("common.toDark")}
-      className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-lg border border-ink-200 bg-white/80 text-ink-800 transition-colors hover:border-ink-950 dark:border-zinc-700 dark:bg-zinc-900/80 dark:text-amber-200 dark:hover:border-zinc-300"
+      className="flex size-10 items-center justify-center overflow-hidden"
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.span

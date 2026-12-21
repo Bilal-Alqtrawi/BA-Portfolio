@@ -1,145 +1,63 @@
 import { useEffect, useState } from "react";
-import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
+import { ArrowUpRightIcon, Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import { useI18n } from "../context/I18nContext";
-import { useActiveSection } from "../hooks/useActiveSection";
+import { useActiveSection, SECTION_IDS } from "../hooks/useActiveSection";
+import { BackToTop } from "./ui/ScrollExtras";
 import DarkModeToggle from "./DarkModeToggle";
 import LanguageToggle from "./LanguageToggle";
-
-const NAV = ["about", "experience", "projects", "skills", "contact"];
 
 export default function Header() {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const active = useActiveSection();
+  const { active, scrolled, showTop } = useActiveSection();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    if (!open) return undefined;
-    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    if (!open) return;
+    const close = () => setOpen(false);
+    const onKey = (e) => e.key === "Escape" && close();
     document.addEventListener("keydown", onKey);
+    window.addEventListener("resize", close);
     return () => {
-      document.body.style.overflow = "";
       document.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", close);
     };
   }, [open]);
 
   return (
     <>
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[1200] focus:rounded-lg focus:bg-brand-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
-      >
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[1200] focus:bg-brand-600 focus:p-3 focus:text-white">
         {t("common.skipToContent")}
       </a>
-
-      <header
-        className={`sticky top-0 z-[1000] border-b backdrop-blur-xl transition-[background-color,border-color] duration-300 ${
-          scrolled || open
-            ? "border-ink-200/70 bg-white/85 dark:border-zinc-800/80 dark:bg-zinc-950/85"
-            : "border-transparent bg-zinc-50/60 dark:bg-zinc-950/60"
-        }`}
-      >
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <a
-            href="#home"
-            className="flex items-center gap-2 font-display text-lg font-bold tracking-tight text-ink-950 dark:text-white"
-            onClick={() => setOpen(false)}
-          >
-            <span
-              aria-hidden
-              className="flex h-8 w-8 items-center justify-center rounded-lg bg-ink-950 text-sm text-white dark:bg-white dark:text-ink-950"
-            >
-              B
-            </span>
-            {t("common.logo")}
-          </a>
-
-          <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
-            {NAV.map((id) => {
-              const isActive = active === id;
-              return (
-                <a
-                  key={id}
-                  href={`#${id}`}
-                  aria-current={isActive ? "true" : undefined}
-                  className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
-                    isActive
-                      ? "bg-ink-950/[0.06] text-ink-950 dark:bg-white/10 dark:text-white"
-                      : "text-ink-600 hover:text-ink-950 dark:text-zinc-400 dark:hover:text-white"
-                  }`}
-                >
-                  {t(`nav.${id}`)}
-                </a>
-              );
-            })}
-          </nav>
-
-          <div className="flex items-center gap-2">
-            <div className="hidden sm:block">
-              <LanguageToggle />
-            </div>
-            <DarkModeToggle />
-            <a
-              href="#contact"
-              className="hidden rounded-lg bg-ink-950 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-600 lg:inline-flex dark:bg-white dark:text-ink-950 dark:hover:bg-brand-400"
-            >
-              {t("nav.cta")}
+      <header className={`masthead ${scrolled || open ? "solid" : ""}`}>
+        <a href="#home" aria-label={t("hero.name")} onClick={() => setOpen(false)}>
+          <svg className="wordmark" viewBox="0 0 99 40" aria-hidden="true" fill="currentColor" fillRule="evenodd">
+            <path d="M0 1H14Q20 1 20 7V14Q20 18 16 19Q20 20 20 24V31Q20 37 14 37L0 39ZM8 7V16H10Q12 16 12 14V9Q12 7 10 7ZM8 22V31L10 30.7Q12 30.5 12 29V24Q12 22 10 22Z" />
+            <path d="M23 1H31V35.6L23 36.2Z M34 1H42V29H51V35L34 35.4Z M52 35L59 1H70L77 36.3L69 35.8L68 30H61L60 35.2ZM62 24H67L64.5 9Z M79 1H87V30L98 31.5V39L79 36.5Z" />
+          </svg>
+        </a>
+        <nav id="site-nav" className={open ? "expanded" : ""} aria-label={t("nav.menu")}>
+          {SECTION_IDS.filter((id) => id !== "contact").map((id) => (
+            <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined}
+               onClick={() => setOpen(false)}>
+              {t(`nav.${id}`)}
             </a>
-            <button
-              type="button"
-              className="inline-flex rounded-lg p-2 text-ink-800 hover:bg-ink-100 md:hidden dark:text-zinc-100 dark:hover:bg-zinc-800"
-              aria-expanded={open}
-              aria-controls="mobile-nav"
-              aria-label={open ? t("nav.close") : t("nav.menu")}
-              onClick={() => setOpen((o) => !o)}
-            >
-              {open ? <XMarkIcon className="h-6 w-6" /> : <Bars3Icon className="h-6 w-6" />}
-            </button>
-          </div>
+          ))}
+        </nav>
+        <div className="header-actions">
+          <LanguageToggle />
+          <DarkModeToggle />
+          <a href="#contact" aria-current={active === "contact" ? "location" : undefined} onClick={() => setOpen(false)}>
+            {t("nav.cta")}
+            <ArrowUpRightIcon className="size-4 rtl:-scale-x-100" aria-hidden />
+          </a>
+          <button type="button" className="menu-toggle" aria-expanded={open}
+            aria-controls="site-nav" aria-label={open ? t("nav.close") : t("nav.menu")}
+            onClick={() => setOpen((o) => !o)}>
+            {open ? <XMarkIcon className="size-6" /> : <Bars3Icon className="size-6" />}
+          </button>
         </div>
-
-        {open ? (
-          <div
-            id="mobile-nav"
-            className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-ink-100 bg-white px-4 pb-8 pt-4 md:hidden dark:border-zinc-800 dark:bg-zinc-950"
-          >
-            <nav className="flex flex-col" aria-label="Mobile primary">
-              {NAV.map((id) => (
-                <a
-                  key={id}
-                  href={`#${id}`}
-                  onClick={() => setOpen(false)}
-                  className={`border-b border-ink-100 py-4 text-lg font-semibold dark:border-zinc-800/80 ${
-                    active === id
-                      ? "text-brand-600 dark:text-brand-400"
-                      : "text-ink-900 dark:text-zinc-100"
-                  }`}
-                >
-                  {t(`nav.${id}`)}
-                </a>
-              ))}
-            </nav>
-            <div className="mt-6 flex items-center justify-between gap-4">
-              <LanguageToggle />
-              <a
-                href="#contact"
-                onClick={() => setOpen(false)}
-                className="rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white"
-              >
-                {t("nav.cta")}
-              </a>
-            </div>
-          </div>
-        ) : null}
       </header>
+      <BackToTop show={showTop} />
     </>
   );
 }

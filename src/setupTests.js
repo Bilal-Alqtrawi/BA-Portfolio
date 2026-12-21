@@ -9,9 +9,9 @@ global.IntersectionObserver = class {
     this.callback = callback;
     this.options = options;
   }
-  observe() {
+  observe(target) {
     this.callback([
-      { isIntersecting: true, intersectionRatio: 1, target: document.body },
+      { isIntersecting: true, intersectionRatio: 1, target },
     ]);
   }
   unobserve() {}

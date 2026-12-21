@@ -2,8 +2,15 @@ import { useEffect } from "react";
 import { Provider, useSelector } from "react-redux";
 import { MotionConfig } from "framer-motion";
 import store from "./redux/store";
+import "@fontsource/anton/latin-400.css";
+import "@fontsource-variable/manrope";
+import "@fontsource-variable/cairo";
 import "./App.css";
+import "./cinema.css";
+import "./interactions.css";
 import { I18nProvider, useI18n } from "./context/I18nContext";
+import Pointer from "./components/ui/Pointer";
+import { ToolStrip } from "./components/ui/ScrollExtras";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -13,7 +20,6 @@ import Experience from "./components/Experience";
 import Projects from "./components/Projects";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
-import { BackToTop } from "./components/ui/ScrollExtras";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
@@ -50,18 +56,19 @@ function AppShell() {
         autoClose={2800}
         hideProgressBar
       />
+      <Pointer />
       <Header />
       <main id="main">
         <Hero />
+        <Projects />
+        <ToolStrip />
         <About />
         <Experience />
-        <Projects />
         <Expertise />
         <Skills />
         <Contact />
       </main>
       <Footer />
-      <BackToTop />
     </ThemeRoot>
     </MotionConfig>
   );

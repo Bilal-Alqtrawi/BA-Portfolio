@@ -6,9 +6,11 @@ module.exports = {
     extend: {
       colors: {
         brand: {
-          400: "#fb7185",
-          500: "#f43f5e",
-          600: "#e11d48",
+          300: "#ff9898",
+          400: "#ff5459",
+          500: "#f51824",
+          600: "#dc0713",
+          700: "#b30612",
         },
         ink: {
           50: "#fafafa",
@@ -25,8 +27,8 @@ module.exports = {
         },
       },
       fontFamily: {
-        sans: ['"Cairo"', "system-ui", "Segoe UI", "Tahoma", "sans-serif"],
-        display: ['"Cairo"', "system-ui", "Segoe UI", "Tahoma", "sans-serif"],
+        sans: ['"Manrope Variable"', '"Cairo Variable"', "system-ui", "sans-serif"],
+        display: ['"Manrope Variable"', '"Cairo Variable"', "system-ui", "sans-serif"],
       },
       fontSize: {
         "display-sm": ["2.25rem", { lineHeight: "1.2", letterSpacing: "-0.01em" }],

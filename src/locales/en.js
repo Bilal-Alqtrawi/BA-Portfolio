@@ -24,39 +24,28 @@ const en = {
     skills: "Skills",
     expertise: "Services",
     experience: "Experience",
-    projects: "Work",
+    projects: "Projects",
     contact: "Contact",
     cta: "Let's talk",
     menu: "Open menu",
     close: "Close menu",
   },
+  reel: {
+    title: "Project showreel",
+    watch: "Watch reel",
+    pause: "Pause",
+    play: "Play",
+    replay: "Replay",
+  },
   hero: {
-    hello: "Hi, I'm Bilal Alqatrawi.",
-    availability: "I'm taking on new freelance work —",
-    availabilityLink: "message me on WhatsApp",
-    helloPrefix: "Hi, I'm",
-    firstName: "Bilal",
-    lastName: "Alqatrawi.",
-    workedOnLabel: "Products I've worked on",
-    workedOn: [
-      "Moawen",
-      "Arsl",
-      "Qira",
-      "NexVio",
-      "Masa Toys",
-      "Al-Ghaith & Al-Kharif",
-      "Al-Alia Law Firm",
-      "WSL",
-    ],
-    backToTop: "Back to top",
     name: "Bilal Alqatrawi",
-    role: "Front-end developer, based in Gaza, Palestine.",
-    tagline:
-      "I build the front-end of products people use every day — dashboards, SaaS platforms and online stores — mostly with React and Next.js.",
-    now: "Right now I'm working with the Fikratak team, and I'm still helping Moawen with tasks by the hour after we wrapped up the main contract.",
-    ctaPrimary: "See my work",
-    ctaSecondary: "Say hello",
+    role: "Front-End Developer",
+    tagline: "I build fast, accessible dashboards, SaaS platforms and online stores with React and Next.js.",
+    ctaPrimary: "View Projects",
     cv: "Download CV",
+    backToTop: "Back to top",
+    firstName: "Bilal",
+    lastName: "Alqatrawi",
   },
   about: {
     title: "A bit about me",
@@ -78,9 +67,11 @@ const en = {
     factsTitle: "At a glance",
     resumeLabel: "Résumé",
     resumeCta: "Download my CV",
-    resumeHref: "https://bilal-alqtrawi.github.io/BA-Portfolio/Bilal-CV.pdf",
+    resumeHref: `${process.env.PUBLIC_URL || ""}/Bilal-CV.pdf`,
   },
   skills: {
+    all: "All tools",
+    coreOnly: "Daily tools",
     title: "Tools I work with",
     kicker: "Skills",
     subtitle:
@@ -256,7 +247,7 @@ const en = {
     },
   },
   projects: {
-    title: "Things I've built",
+    title: "Featured Projects",
     kicker: "Selected work",
     subtitle:
       "A few products I built or helped build. Most are live — click a card for the full story.",
@@ -292,14 +283,14 @@ const en = {
         "💡 Guest account for the control panel: guest@guest.com | 12345678",
     },
     arsl: {
-      title: "Arsl Integrated Healthcare Ecosystem",
+      title: "Arsl Healthcare",
       shortDescription:
         "An enterprise-grade Telehealth and EHR platform connecting administration portals, doctors, and patients.",
       longDescription:
         "An enterprise-grade Telehealth and Electronic Health Records (EHR) platform developed within 'Fikratak' team, connecting administration portals, doctor dashboards, and mobile patient apps. Built with Next.js, MUI, and Redux Toolkit under a strict role-based access control (RBAC) system. Features real-time video/voice consultations powered by Stream SDK, live chat via Socket.io, emergency request tracking using interactive maps (Google Maps/Mapbox), and comprehensive modules for pharmacy management and digital wallets. Integrated with Anthropic AI for intelligent clinical assistance, and securely backed by NextAuth, JWT sessions, and Prisma ORM.",
     },
     alalia: {
-      title: "Al-Alia Law Firm & Legal Consultancy",
+      title: "Al-Alia Law Firm",
       shortDescription:
         "A bilingual-ready corporate landing page for a Riyadh law firm, built with Next.js and optimized for SEO.",
       longDescription:
@@ -327,7 +318,7 @@ const en = {
         "Designing and refactoring interactive UI components and dynamic 3D map displays for NexVio, featuring adaptive layouts and complete light/dark visual theme support.",
     },
     climate: {
-      title: "Climate & Cities 2026 — Report Microsite",
+      title: "Climate & Cities 2026",
       shortDescription:
         "A bilingual (English / Arabic) report microsite with accessible charts, static search and a no-code CMS for editors.",
       longDescription:
